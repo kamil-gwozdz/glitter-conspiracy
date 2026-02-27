@@ -545,107 +545,151 @@
 </div>
 
 <!-- ═══ SLIDE 3: ORIGIN STORY ═══ -->
-<div class="slide slide-dark" data-slide="3">
+<div class="slide slide-dark" data-slide="3" style="padding:30px 40px">
   <h2 data-step="1">⚔️ A Not-So-Fabulous Origin Story</h2>
   <div class="slide-subtitle" data-step="2">Glitter was born from war. Literally.</div>
 
-  <div class="timeline" data-step="3">
-    <div class="timeline-item">
-      <div class="timeline-year">1940s</div>
-      <div class="timeline-line"></div>
-      <div class="timeline-text">Henry Ruschmann shreds scrap metal in his New Jersey barn. Accidentally invents <span style="color:#ffd700">modern glitter</span>.</div>
+  <div style="display:flex;gap:30px;align-items:stretch;max-width:1100px;margin-top:8px">
+    <!-- LEFT: Timeline entries -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+
+      <!-- 1940s + barn illustration -->
+      <div class="evidence-card" data-step="3" style="padding:12px 16px;border-left-color:#ffd700;display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 120 90" width="120" height="90" style="flex-shrink:0">
+          <!-- Barn -->
+          <rect x="20" y="35" width="80" height="50" rx="2" fill="#4a2a0a" stroke="#8B4513" stroke-width="1.5"/>
+          <polygon points="15,35 60,8 105,35" fill="#6B3410" stroke="#8B4513" stroke-width="1.5"/>
+          <rect x="42" y="50" width="18" height="35" rx="1" fill="#2a1a05" stroke="#8B4513" stroke-width="1"/>
+          <!-- Sparks flying out -->
+          <rect x="80" y="28" width="2" height="3" fill="#ffd700" opacity="0.9" transform="rotate(25,81,29)"/>
+          <rect x="90" y="22" width="2" height="3" fill="#ffd700" opacity="0.7" transform="rotate(-15,91,23)"/>
+          <rect x="95" y="32" width="2" height="2" fill="#ffd700" opacity="0.8" transform="rotate(40,96,33)"/>
+          <rect x="85" y="18" width="2" height="3" fill="#ff8844" opacity="0.6" transform="rotate(-30,86,19)"/>
+          <!-- Person silhouette -->
+          <circle cx="50" cy="44" r="4" fill="#ffcc66" opacity="0.6"/>
+          <line x1="50" y1="48" x2="50" y2="58" stroke="#ffcc66" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+        <div>
+          <div class="timeline-year" style="font-size:1.1em">1940s — The Accident</div>
+          <div class="timeline-text" style="margin-top:4px">Henry Ruschmann shreds scrap metal in his New Jersey barn. Accidentally invents <span style="color:#ffd700">modern glitter</span>.</div>
+        </div>
+      </div>
+
+      <!-- WW2 + chaff illustration -->
+      <div class="evidence-card red" data-step="4" style="padding:12px 16px;display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 120 90" width="120" height="90" style="flex-shrink:0">
+          <!-- Plane -->
+          <text x="10" y="30" font-size="22">✈️</text>
+          <!-- Chaff strips falling -->
+          <rect x="55" y="25" width="2" height="8" fill="#c0c0c0" opacity="0.8" transform="rotate(25,56,29)"/>
+          <rect x="65" y="32" width="2" height="7" fill="#c0c0c0" opacity="0.6" transform="rotate(-15,66,35)"/>
+          <rect x="50" y="38" width="2" height="9" fill="#c0c0c0" opacity="0.7" transform="rotate(40,51,42)"/>
+          <rect x="72" y="28" width="2" height="7" fill="#c0c0c0" opacity="0.5" transform="rotate(-30,73,31)"/>
+          <rect x="60" y="42" width="2" height="6" fill="#c0c0c0" opacity="0.9" transform="rotate(10,61,45)"/>
+          <!-- Radar waves scattered -->
+          <path d="M 100,70 Q 80,50 60,38" fill="none" stroke="#ff444466" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <path d="M 100,70 Q 85,55 70,45" fill="none" stroke="#ff444466" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Radar tower -->
+          <rect x="95" y="62" width="10" height="22" fill="#333"/>
+          <path d="M92,62 Q100,50 108,62" fill="none" stroke="#ff4444" stroke-width="2"/>
+          <text x="100" y="58" text-anchor="middle" fill="#ff4444" font-size="8" font-family="'Comic Sans MS',cursive">❓</text>
+        </svg>
+        <div>
+          <div class="timeline-year" style="font-size:1.1em;color:#ff4444">WW2 — The Weapon</div>
+          <div class="timeline-text" style="margin-top:4px">Military adopts glitter-like particles for <span style="color:#ff4444">radar chaff</span> — clouds of reflective strips to jam enemy radar. So effective, the Allies delayed deployment for a full year.</div>
+        </div>
+      </div>
+
+      <!-- 1950s + industrial -->
+      <div class="evidence-card blue" data-step="5" style="padding:12px 16px;display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 120 90" width="120" height="90" style="flex-shrink:0">
+          <!-- Factory -->
+          <rect x="15" y="30" width="55" height="50" rx="2" fill="#1a1a3a" stroke="#44aaff" stroke-width="1.5"/>
+          <rect x="20" y="40" width="14" height="12" rx="1" fill="#0d0d2a" stroke="#44aaff44" stroke-width="0.5"/>
+          <rect x="40" y="40" width="14" height="12" rx="1" fill="#0d0d2a" stroke="#44aaff44" stroke-width="0.5"/>
+          <!-- Smokestack -->
+          <rect x="55" y="15" width="10" height="25" fill="#333" stroke="#44aaff" stroke-width="1"/>
+          <!-- Car silhouette -->
+          <rect x="78" y="58" width="35" height="14" rx="3" fill="#333" stroke="#bb66ff44" stroke-width="1"/>
+          <rect x="82" y="52" width="20" height="10" rx="2" fill="#33334466"/>
+          <circle cx="85" cy="74" r="3" fill="#555" stroke="#888" stroke-width="1"/>
+          <circle cx="106" cy="74" r="3" fill="#555" stroke="#888" stroke-width="1"/>
+          <!-- Sparkle on car -->
+          <rect x="95" y="55" width="2" height="2" fill="#ffd700" transform="rotate(30,96,56)"/>
+          <rect x="88" y="60" width="2" height="2" fill="#ffd700" transform="rotate(-20,89,61)"/>
+        </svg>
+        <div>
+          <div class="timeline-year" style="font-size:1.1em;color:#44aaff">1950s — The Pivot</div>
+          <div class="timeline-text" style="margin-top:4px">Glitter moves into <span style="color:#44aaff">industrial use</span>: auto paint, aviation coatings, printing, packaging. The "metallic finish" era begins.</div>
+        </div>
+      </div>
     </div>
-    <div class="timeline-item">
-      <div class="timeline-year">WW2</div>
-      <div class="timeline-line"></div>
-      <div class="timeline-text">Military adopts glitter-like particles for <span style="color:#ff4444">radar chaff</span> — clouds of reflective material to jam enemy radar.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-year">1950s</div>
-      <div class="timeline-line"></div>
-      <div class="timeline-text">Glitter moves into <span style="color:#44aaff">industrial use</span>: auto paint, aviation coatings, printing, packaging.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-year">1960s+</div>
-      <div class="timeline-line"></div>
-      <div class="timeline-text">Finally reaches <span style="color:#bb66ff">consumer products</span>: cosmetics, crafts, decorations. The "fun" cover story begins.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-year">2018</div>
-      <div class="timeline-line"></div>
-      <div class="timeline-text"><span style="color:#ff4444">NYT exposé</span> reveals the industry's biggest buyer is classified. The conspiracy goes mainstream.</div>
+
+    <!-- RIGHT: More timeline + evolution diagram -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+
+      <!-- 1960s+ consumer -->
+      <div class="evidence-card purple" data-step="6" style="padding:12px 16px;display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 120 90" width="120" height="90" style="flex-shrink:0">
+          <!-- Glitter jar -->
+          <rect x="35" y="20" width="50" height="55" rx="5" fill="#1a1a3a" stroke="#bb66ff" stroke-width="1.5"/>
+          <rect x="38" y="16" width="44" height="8" rx="3" fill="#333" stroke="#bb66ff" stroke-width="1"/>
+          <!-- Glitter particles inside -->
+          <rect x="45" y="32" width="3" height="3" fill="#ff4444" transform="rotate(30,46,33)"/>
+          <rect x="55" y="40" width="3" height="3" fill="#ffd700" transform="rotate(-20,56,41)"/>
+          <rect x="50" y="52" width="3" height="3" fill="#44aaff" transform="rotate(45,51,53)"/>
+          <rect x="65" y="35" width="3" height="3" fill="#44ff44" transform="rotate(-10,66,36)"/>
+          <rect x="58" y="60" width="3" height="3" fill="#bb66ff" transform="rotate(15,59,61)"/>
+          <rect x="72" y="48" width="3" height="3" fill="#ff4444" transform="rotate(-35,73,49)"/>
+          <rect x="42" y="45" width="3" height="3" fill="#ffd700" transform="rotate(50,43,46)"/>
+          <!-- Makeup brush -->
+          <line x1="95" y1="25" x2="95" y2="55" stroke="#cc9933" stroke-width="2"/>
+          <ellipse cx="95" cy="22" rx="6" ry="4" fill="#bb66ff" opacity="0.6"/>
+          <!-- Sparkle effects -->
+          <text x="98" y="18" fill="#ffd700" font-size="8">✨</text>
+        </svg>
+        <div>
+          <div class="timeline-year" style="font-size:1.1em;color:#bb66ff">1960s+ — The Cover Story</div>
+          <div class="timeline-text" style="margin-top:4px">Finally reaches <span style="color:#bb66ff">consumer products</span>: cosmetics, crafts, decorations. Rebranded from military tech to "fun sparkly stuff." Nobody asks questions.</div>
+        </div>
+      </div>
+
+      <!-- 2018 NYT -->
+      <div class="evidence-card red" data-step="7" style="padding:12px 16px;display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 120 90" width="120" height="90" style="flex-shrink:0">
+          <!-- Newspaper -->
+          <rect x="15" y="10" width="90" height="65" rx="3" fill="#f5f0e0" stroke="#ccc" stroke-width="1"/>
+          <text x="60" y="25" text-anchor="middle" fill="#111" font-size="7" font-family="serif" font-weight="bold">The New York Times</text>
+          <line x1="20" y1="30" x2="100" y2="30" stroke="#ccc" stroke-width="0.5"/>
+          <text x="60" y="42" text-anchor="middle" fill="#333" font-size="6" font-family="serif" font-weight="bold">WHO BUYS ALL</text>
+          <text x="60" y="51" text-anchor="middle" fill="#333" font-size="6" font-family="serif" font-weight="bold">THE GLITTER?</text>
+          <rect x="25" y="56" width="70" height="3" rx="1" fill="#ddd"/>
+          <rect x="25" y="62" width="55" height="3" rx="1" fill="#ddd"/>
+          <!-- Red "CLASSIFIED" stamp -->
+          <rect x="30" y="35" width="60" height="22" rx="3" fill="none" stroke="#ff4444" stroke-width="2" transform="rotate(-8,60,46)" opacity="0.7"/>
+          <text x="60" y="50" text-anchor="middle" fill="#ff4444" font-size="8" font-family="'Comic Sans MS',cursive" font-weight="bold" transform="rotate(-8,60,50)" opacity="0.7">CLASSIFIED</text>
+        </svg>
+        <div>
+          <div class="timeline-year" style="font-size:1.1em;color:#ff4444">2018 — The Exposé</div>
+          <div class="timeline-text" style="margin-top:4px"><span style="color:#ff4444">NYT journalist</span> visits Glitterex. Asks who the biggest buyer is. Manager says: <span style="color:#ffd700;font-weight:bold">"I can't tell you."</span> The conspiracy goes mainstream.</div>
+        </div>
+      </div>
+
+      <!-- The evolution arrow -->
+      <div class="evidence-card" data-step="8" style="padding:12px 16px;text-align:center;border-left-color:#ff4444">
+        <svg viewBox="0 0 400 60" width="100%" height="60">
+          <text x="30" y="35" fill="#888" font-size="12" font-family="'Comic Sans MS',cursive">🎖️ War Tech</text>
+          <line x1="110" y1="30" x2="155" y2="30" stroke="#ffd70066" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="160" y="35" fill="#888" font-size="12" font-family="'Comic Sans MS',cursive">🏭 Industrial</text>
+          <line x1="250" y1="30" x2="285" y2="30" stroke="#ffd70066" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="290" y="35" fill="#888" font-size="12" font-family="'Comic Sans MS',cursive">✨ "Crafts"</text>
+          <text x="200" y="55" text-anchor="middle" fill="#ff4444" font-size="10" font-family="'Comic Sans MS',cursive" font-weight="bold">Same product. Different branding. 80 years of cover.</text>
+        </svg>
+      </div>
     </div>
   </div>
 
-  <div data-step="4" style="text-align:center;margin-top:24px">
-    <svg viewBox="0 0 900 250" width="900" height="250">
-      <!-- WW2 plane dropping chaff -->
-      <text x="120" y="60" font-size="40">✈️</text>
-      <!-- Chaff cloud -->
-      <g class="svg-step" id="chaffCloud">
-        <rect x="180" y="80" width="3" height="12" fill="#ffd700" opacity="0.8" transform="rotate(25,181,86)"/>
-        <rect x="200" y="95" width="3" height="10" fill="#ffd700" opacity="0.6" transform="rotate(-15,201,100)"/>
-        <rect x="165" y="100" width="3" height="14" fill="#ffd700" opacity="0.7" transform="rotate(40,166,107)"/>
-        <rect x="210" y="75" width="3" height="11" fill="#ffd700" opacity="0.5" transform="rotate(-30,211,80)"/>
-        <rect x="190" y="110" width="3" height="9" fill="#ffd700" opacity="0.9" transform="rotate(10,191,114)"/>
-        <rect x="175" y="70" width="3" height="13" fill="#ffd700" opacity="0.6" transform="rotate(-20,176,76)"/>
-        <rect x="220" y="105" width="3" height="10" fill="#ffd700" opacity="0.7" transform="rotate(35,221,110)"/>
-        <rect x="155" y="90" width="3" height="11" fill="#ffd700" opacity="0.8" transform="rotate(-5,156,95)"/>
-        <text x="190" y="140" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive">Radar Chaff</text>
-      </g>
-
-      <!-- Radar station confused -->
-      <g class="svg-step" id="radarStation">
-        <rect x="350" y="140" width="60" height="50" rx="4" fill="#1a3a1a" stroke="#44ff44" stroke-width="1.5"/>
-        <!-- Radar dish -->
-        <path d="M370,140 Q380,110 390,140" fill="none" stroke="#44ff44" stroke-width="2"/>
-        <line x1="380" y1="120" x2="380" y2="140" stroke="#44ff44" stroke-width="2"/>
-        <!-- Radar screen with static -->
-        <circle cx="380" cy="165" r="15" fill="#0a2a0a" stroke="#44ff44" stroke-width="1"/>
-        <circle cx="375" cy="162" r="2" fill="#ff4444"/>
-        <circle cx="383" cy="168" r="2" fill="#ff4444"/>
-        <circle cx="378" cy="158" r="1.5" fill="#ff4444"/>
-        <circle cx="386" cy="163" r="1.5" fill="#ff4444"/>
-        <circle cx="372" cy="170" r="1.5" fill="#ff4444"/>
-        <text x="380" y="210" text-anchor="middle" fill="#ff4444" font-size="14" font-family="'Comic Sans MS',cursive">❓❓❓</text>
-        <text x="380" y="230" text-anchor="middle" fill="#ff8888" font-size="10" font-family="'Comic Sans MS',cursive">Radar jammed!</text>
-      </g>
-
-      <!-- Arrow showing evolution -->
-      <g class="svg-step" id="evolutionArrow">
-        <line x1="440" y1="165" x2="510" y2="165" stroke="#ffd70066" stroke-width="2" stroke-dasharray="6,4"/>
-        <text x="475" y="155" text-anchor="middle" fill="#ffd700" font-size="24">→</text>
-        <text x="475" y="185" text-anchor="middle" fill="#888" font-size="9" font-family="'Comic Sans MS',cursive">becomes</text>
-      </g>
-
-      <!-- Modern glitter jar -->
-      <g class="svg-step" id="modernGlitter">
-        <rect x="540" y="125" width="70" height="80" rx="6" fill="#1a1a3a" stroke="#ffd700" stroke-width="2"/>
-        <rect x="545" y="120" width="60" height="12" rx="3" fill="#333" stroke="#ffd700" stroke-width="1"/>
-        <!-- Glitter particles inside -->
-        <rect x="555" y="145" width="4" height="4" fill="#ff4444" transform="rotate(30,557,147)"/>
-        <rect x="570" y="155" width="4" height="4" fill="#ffd700" transform="rotate(-20,572,157)"/>
-        <rect x="560" y="170" width="4" height="4" fill="#44aaff" transform="rotate(45,562,172)"/>
-        <rect x="580" y="140" width="4" height="4" fill="#44ff44" transform="rotate(-10,582,142)"/>
-        <rect x="565" y="185" width="4" height="4" fill="#bb66ff" transform="rotate(15,567,187)"/>
-        <rect x="590" y="165" width="4" height="4" fill="#ff4444" transform="rotate(-35,592,167)"/>
-        <rect x="550" y="160" width="4" height="4" fill="#ffd700" transform="rotate(50,552,162)"/>
-        <rect x="585" y="180" width="4" height="4" fill="#44aaff" transform="rotate(20,587,182)"/>
-        <text x="575" y="225" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive">"Craft Glitter"</text>
-        <text x="575" y="240" text-anchor="middle" fill="#ff8888" font-size="9" font-family="'Comic Sans MS',cursive">(sure it is 🙄)</text>
-      </g>
-
-      <!-- Connection to classified -->
-      <g class="svg-step" id="classifiedLink">
-        <rect x="680" y="130" width="180" height="90" rx="8" fill="rgba(255,68,68,0.1)" stroke="#ff4444" stroke-width="2" stroke-dasharray="8,4"/>
-        <text x="770" y="160" text-anchor="middle" fill="#ff4444" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">🔒 CLASSIFIED</text>
-        <text x="770" y="180" text-anchor="middle" fill="#ff8888" font-size="10" font-family="'Comic Sans MS',cursive">Biggest buyer:</text>
-        <text x="770" y="198" text-anchor="middle" fill="#ffd700" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">█████████</text>
-      </g>
-    </svg>
-  </div>
-
-  <div class="scary-box" data-step="7">
+  <div class="scary-box" data-step="9">
     <div class="big">⚠️ FROM RADAR JAMMING TO YOUR BATHROOM ⚠️</div>
     <div class="sub">The first commercial glitter was literal war technology.<br>And somehow, we all just... accepted it as a craft supply?</div>
   </div>
@@ -1252,16 +1296,7 @@
       document.getElementById('answerBubble').classList.add('revealed');
     },
 
-    // Slide 2 (origin): step 5 = chaff cloud, step 6 = radar + evolution + modern
-    '2-5': function() {
-      document.getElementById('chaffCloud').classList.add('revealed');
-      document.getElementById('radarStation').classList.add('revealed');
-    },
-    '2-6': function() {
-      document.getElementById('evolutionArrow').classList.add('revealed');
-      document.getElementById('modernGlitter').classList.add('revealed');
-      document.getElementById('classifiedLink').classList.add('revealed');
-    },
+    // Slide 2 (origin): no SVG step handlers needed — visuals are inline with data-step cards
 
     // Slide 4 (scale): step 4 = pie segments + legend
     '4-4': function() {
@@ -1361,14 +1396,7 @@
         document.getElementById('questionBubble').classList.remove('revealed');
       if (currentSlide === 1 && currentStep === 6)
         document.getElementById('answerBubble').classList.remove('revealed');
-      if (currentSlide === 2 && currentStep === 5) {
-        document.getElementById('chaffCloud').classList.remove('revealed');
-        document.getElementById('radarStation').classList.remove('revealed');
-      }
-      if (currentSlide === 2 && currentStep === 6) {
-        ['evolutionArrow','modernGlitter','classifiedLink'].forEach(id =>
-          document.getElementById(id).classList.remove('revealed'));
-      }
+      // Slide 2 (origin): no SVG step undo needed
       if (currentSlide === 4 && currentStep === 4) {
         ['pieIndustrial','legendIndustrial'].forEach(id =>
           document.getElementById(id).classList.remove('revealed'));

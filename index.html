@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Glitter Conspiracy — What They Don't Want You To Know</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%230a0a2e'/><text x='32' y='44' text-anchor='middle' font-size='36'>✨</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Comic Sans MS', 'Comic Neue', cursive, sans-serif;
+    background: #0a0a2e;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* ── Slide system ── */
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .slide.active { display: flex; }
+
+  /* ── Step system ── */
+  [data-step] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  [data-step].revealed {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .stamp[data-step] {
+    transform: rotate(-4deg) scale(2.5);
+    opacity: 0;
+  }
+  .stamp[data-step].revealed {
+    transform: rotate(-4deg) scale(1);
+    opacity: 1;
+  }
+
+  /* ── Navigation ── */
+  .nav-hint {
+    position: fixed;
+    bottom: 16px;
+    right: 24px;
+    font-size: 0.8em;
+    color: #ffffff55;
+    z-index: 100;
+    font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+  }
+  .slide-counter {
+    position: fixed;
+    bottom: 16px;
+    left: 24px;
+    font-size: 0.8em;
+    color: #ffffff55;
+    z-index: 100;
+    font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+  }
+
+  /* ── Glitter particle animation ── */
+  @keyframes glitterFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+  }
+  @keyframes glitterShimmer {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .glitter-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    pointer-events: none;
+    animation: glitterFall linear infinite, glitterShimmer 0.8s ease-in-out infinite;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 1 — TITLE
+     ══════════════════════════════════════ */
+  .slide-1 {
+    background:
+      radial-gradient(ellipse at center, rgba(255,215,0,0.08) 0%, rgba(10,10,46,0.95) 60%),
+      linear-gradient(to bottom, #0a0a2e 0%, #12082e 100%);
+  }
+
+  .title-card { text-align: center; }
+
+  .top-label {
+    font-size: 1.1em;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #ff4444;
+    margin-bottom: 12px;
+  }
+  .top-label.revealed {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .main-title {
+    font-size: 4.5em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: #fff;
+    text-shadow:
+      0 0 30px rgba(255,215,0,0.6),
+      0 0 60px rgba(255,215,0,0.3);
+    margin-bottom: 16px;
+  }
+  .main-title .em { color: #ffd700; }
+
+  .subtitle {
+    font-size: 1.4em;
+    color: #cccccc;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  .author-line {
+    font-size: 0.95em;
+    color: #888;
+    letter-spacing: 2px;
+  }
+  .author-line span { color: #ffd700; }
+
+  .stamp {
+    margin-top: 32px;
+    border: 3px solid #ff4444;
+    border-radius: 12px;
+    padding: 8px 28px;
+    display: inline-block;
+    color: #ff4444;
+    font-size: 1.1em;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .decorations .icon {
+    position: absolute;
+    font-size: 2em;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* ══════════════════════════════════════
+     GENERIC SLIDE STYLES
+     ══════════════════════════════════════ */
+  .slide-dark {
+    background: #0a0a2e;
+    padding: 40px 60px;
+  }
+  .slide-dark h2 {
+    font-size: 2.2em;
+    color: #ff4444;
+    text-shadow: 0 0 20px #ff4444aa;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .slide-dark h2.revealed { animation: pulse 2s ease-in-out infinite; }
+  .slide-dark .slide-subtitle {
+    font-size: 1em;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+  .side-by-side {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+  }
+  .side-panel {
+    text-align: center;
+    flex: 1;
+    max-width: 460px;
+  }
+  .side-panel .label {
+    font-size: 1.1em;
+    padding: 6px 16px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .side-panel.bad .label {
+    background: rgba(255,68,68,0.2);
+    border: 2px solid #ff4444;
+    color: #ff6666;
+  }
+  .side-panel.good .label {
+    background: rgba(255,215,0,0.15);
+    border: 2px solid #ffd700;
+    color: #ffd700;
+  }
+  .evidence-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin-bottom: 18px;
+    border-left: 4px solid #ffd700;
+    text-align: left;
+  }
+  .evidence-card.red { border-left-color: #ff4444; }
+  .evidence-card.blue { border-left-color: #44aaff; }
+  .evidence-card.green { border-left-color: #44ff44; }
+  .evidence-card.purple { border-left-color: #bb66ff; }
+  .evidence-card h3 {
+    font-size: 1.3em;
+    margin-bottom: 8px;
+  }
+  .evidence-card p {
+    font-size: 0.95em;
+    color: #ccc;
+    line-height: 1.5;
+  }
+  .evidence-card .highlight {
+    color: #ffd700;
+    font-weight: 700;
+  }
+  .evidence-card .highlight-red {
+    color: #ff4444;
+    font-weight: 700;
+  }
+  .evidence-card .highlight-blue {
+    color: #44aaff;
+    font-weight: 700;
+  }
+  .evidence-card .highlight-purple {
+    color: #bb66ff;
+    font-weight: 700;
+  }
+  .conclusion-banner {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.5em;
+    font-weight: 900;
+    letter-spacing: 3px;
+  }
+  .conclusion-banner[data-step].revealed {
+    animation: verdictPop 0.6s ease-out;
+  }
+  @keyframes verdictPop {
+    from { transform: scale(2); }
+    to { transform: scale(1); }
+  }
+  .conclusion-banner.red { color: #ff4444; }
+  .conclusion-banner.gold { color: #ffd700; }
+  .conclusion-banner.green { color: #44ff44; }
+  .conclusion-banner.purple { color: #bb66ff; }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    max-width: 1100px;
+  }
+  .evidence-grid .evidence-card {
+    border-left: none;
+    border-top: 4px solid #ffd700;
+    text-align: center;
+  }
+  .evidence-grid .evidence-card.red { border-top-color: #ff4444; }
+  .evidence-grid .evidence-card.blue { border-top-color: #44aaff; }
+  .evidence-grid .evidence-card.green { border-top-color: #44ff44; }
+  .evidence-grid .evidence-card.purple { border-top-color: #bb66ff; }
+
+  /* SVG step groups */
+  .svg-step { opacity: 0; transition: opacity 0.4s ease; }
+  .svg-step.revealed { opacity: 1; }
+
+  /* Quote styling */
+  .big-quote {
+    font-size: 2em;
+    color: #ffd700;
+    text-align: center;
+    max-width: 800px;
+    line-height: 1.4;
+    text-shadow: 0 0 30px rgba(255,215,0,0.3);
+  }
+  .big-quote .source {
+    display: block;
+    font-size: 0.4em;
+    color: #888;
+    margin-top: 16px;
+    font-style: italic;
+    letter-spacing: 2px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1100px;
+  }
+  .timeline-item {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    padding: 0 10px;
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: -2px;
+    width: 4px;
+    height: 4px;
+    background: #ffd70066;
+    border-radius: 50%;
+  }
+  .timeline-item:last-child::after { display: none; }
+  .timeline-year {
+    font-size: 1.4em;
+    color: #ffd700;
+    font-weight: 700;
+  }
+  .timeline-line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #ffd70044, transparent);
+    margin: 8px 0;
+  }
+  .timeline-text {
+    font-size: 0.8em;
+    color: #ccc;
+    line-height: 1.4;
+  }
+
+  /* Suspect cards */
+  .suspect-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 900px;
+  }
+  .suspect-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 2px solid #ffffff11;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    transition: border-color 0.3s;
+  }
+  .suspect-card .suspect-icon {
+    font-size: 2.5em;
+    flex-shrink: 0;
+  }
+  .suspect-card .suspect-info h4 {
+    font-size: 1em;
+    margin-bottom: 4px;
+  }
+  .suspect-card .suspect-info p {
+    font-size: 0.82em;
+    color: #aaa;
+    line-height: 1.3;
+  }
+  .suspect-card .suspect-info .likelihood {
+    font-size: 0.75em;
+    margin-top: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* Scary reveal */
+  .scary-box {
+    margin-top: 16px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: rgba(255,68,68,0.15);
+    border: 2px solid #ff4444;
+    text-align: center;
+  }
+  .scary-box .big {
+    font-size: 1.4em;
+    font-weight: 900;
+    color: #ff4444;
+  }
+  .scary-box .sub {
+    font-size: 0.85em;
+    color: #ff8888;
+    margin-top: 4px;
+  }
+
+  /* Pie chart anim */
+  @keyframes pieReveal {
+    from { stroke-dashoffset: var(--circumference); }
+    to { stroke-dashoffset: var(--offset); }
+  }
+
+  /* redacted text effect */
+  .redacted {
+    background: #ffd700;
+    color: #ffd700;
+    padding: 0 4px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .redacted:hover, .redacted.show {
+    color: #000;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+</style>
+</head>
+<body tabindex="0" style="outline:none">
+
+<!-- ═══ GLITTER PARTICLES BACKGROUND ═══ -->
+<div class="decorations" id="glitterBg" style="z-index:0"></div>
+
+<!-- ═══ SLIDE 1: TITLE ═══ -->
+<div class="slide slide-1 active" data-slide="1">
+  <div class="decorations">
+    <span class="icon" style="top:10%;left:5%;animation-delay:0s">✨</span>
+    <span class="icon" style="top:20%;right:8%;animation-delay:1s">🔍</span>
+    <span class="icon" style="bottom:15%;left:12%;animation-delay:2s">🏭</span>
+    <span class="icon" style="top:60%;right:5%;animation-delay:0.5s">🤫</span>
+    <span class="icon" style="top:8%;left:45%;animation-delay:1.5s">⚠️</span>
+    <span class="icon" style="bottom:25%;right:20%;animation-delay:3s">💎</span>
+    <span class="icon" style="top:40%;left:3%;animation-delay:2.5s">🗞️</span>
+  </div>
+
+  <div class="title-card">
+    <div class="top-label" data-step="1">⚠️ follow the glitter ⚠️</div>
+    <div class="main-title" data-step="2">
+      The <span class="em">Glitter</span><br>
+      Conspiracy
+    </div>
+    <div class="subtitle" data-step="3">"They don't want anyone to know it's glitter."</div>
+    <div class="author-line" data-step="4">
+      A <span>Serious</span> Investigation Into The World's Shiniest Secret
+    </div>
+    <div class="stamp" data-step="5">🔴 CLASSIFIED 🔴</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 2: THE INTERVIEW ═══ -->
+<div class="slide slide-dark" data-slide="2">
+  <h2 data-step="1">🗞️ The Interview That Started It All</h2>
+  <div class="slide-subtitle" data-step="2">New York Times, 2018 — A journalist visits the Glitterex factory</div>
+
+  <div data-step="3" style="text-align:center;margin-bottom:24px">
+    <svg viewBox="0 0 900 280" width="900" height="280">
+      <!-- Factory building -->
+      <rect x="50" y="80" width="350" height="160" rx="4" fill="#1a1a3a" stroke="#333" stroke-width="2"/>
+      <text x="225" y="60" text-anchor="middle" fill="#ffd700" font-size="18" font-family="'Comic Sans MS',cursive" font-weight="bold">GLITTEREX FACTORY</text>
+      <text x="225" y="75" text-anchor="middle" fill="#888" font-size="10" font-family="'Comic Sans MS',cursive">Cranford, New Jersey</text>
+      <!-- Windows with glitter glow -->
+      <rect x="80" y="110" width="50" height="40" rx="3" fill="#0d0d2a" stroke="#ffd70044" stroke-width="1"/>
+      <rect x="150" y="110" width="50" height="40" rx="3" fill="#0d0d2a" stroke="#ffd70044" stroke-width="1"/>
+      <rect x="250" y="110" width="50" height="40" rx="3" fill="#0d0d2a" stroke="#ffd70044" stroke-width="1"/>
+      <rect x="320" y="110" width="50" height="40" rx="3" fill="#0d0d2a" stroke="#ffd70044" stroke-width="1"/>
+      <!-- Door -->
+      <rect x="195" y="170" width="60" height="70" rx="3" fill="#0d0d2a" stroke="#ffd70055" stroke-width="2"/>
+      <circle cx="245" cy="205" r="3" fill="#ffd700"/>
+      <!-- Lock icon on door -->
+      <text x="225" y="210" text-anchor="middle" fill="#ff4444" font-size="20">🔒</text>
+
+      <!-- Journalist -->
+      <g class="svg-step" id="journalist">
+        <circle cx="500" cy="170" r="16" fill="#ffcc66" stroke="#cc9933" stroke-width="2"/>
+        <circle cx="495" cy="167" r="2.5" fill="#333"/><circle cx="505" cy="167" r="2.5" fill="#333"/>
+        <path d="M493,175 Q500,180 507,175" fill="none" stroke="#333" stroke-width="1.5"/>
+        <line x1="500" y1="186" x2="500" y2="215" stroke="#4488cc" stroke-width="3"/>
+        <line x1="500" y1="195" x2="485" y2="208" stroke="#4488cc" stroke-width="2.5"/>
+        <line x1="500" y1="195" x2="515" y2="205" stroke="#4488cc" stroke-width="2.5"/>
+        <!-- Notepad -->
+        <rect x="512" y="198" width="14" height="18" rx="2" fill="#fff" stroke="#ddd" stroke-width="1"/>
+        <line x1="515" y1="203" x2="523" y2="203" stroke="#ccc" stroke-width="0.5"/>
+        <line x1="515" y1="207" x2="523" y2="207" stroke="#ccc" stroke-width="0.5"/>
+        <line x1="515" y1="211" x2="523" y2="211" stroke="#ccc" stroke-width="0.5"/>
+        <text x="500" y="148" text-anchor="middle" fill="#44aaff" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">NYT Journalist</text>
+      </g>
+
+      <!-- Speech bubble 1: Question -->
+      <g class="svg-step" id="questionBubble">
+        <rect x="540" y="120" width="200" height="50" rx="10" fill="#222244" stroke="#44aaff" stroke-width="2"/>
+        <polygon points="540,145 528,155 540,155" fill="#222244" stroke="#44aaff" stroke-width="2"/>
+        <text x="640" y="142" text-anchor="middle" fill="#44aaff" font-size="12" font-family="'Comic Sans MS',cursive" font-weight="bold">"Who is your biggest</text>
+        <text x="640" y="158" text-anchor="middle" fill="#44aaff" font-size="12" font-family="'Comic Sans MS',cursive" font-weight="bold">customer?"</text>
+      </g>
+
+      <!-- Speech bubble 2: Answer -->
+      <g class="svg-step" id="answerBubble">
+        <rect x="540" y="185" width="320" height="70" rx="10" fill="#222244" stroke="#ff4444" stroke-width="2"/>
+        <polygon points="540,215 528,225 540,225" fill="#222244" stroke="#ff4444" stroke-width="2"/>
+        <text x="700" y="208" text-anchor="middle" fill="#ff4444" font-size="13" font-family="'Comic Sans MS',cursive" font-weight="bold">"I can't tell you."</text>
+        <text x="700" y="228" text-anchor="middle" fill="#ff8888" font-size="11" font-family="'Comic Sans MS',cursive">"They don't want anyone to know</text>
+        <text x="700" y="244" text-anchor="middle" fill="#ff8888" font-size="11" font-family="'Comic Sans MS',cursive">it's glitter."</text>
+      </g>
+    </svg>
+  </div>
+
+  <div style="display:flex;gap:20px;justify-content:center;max-width:900px;margin:0 auto">
+    <div class="evidence-card red" data-step="6" style="flex:1">
+      <h3 style="color:#ff4444">🔒 The Silence</h3>
+      <p>A factory manager at <span class="highlight">one of the world's largest glitter producers</span> refused to name their biggest client.</p>
+      <p style="margin-top:8px">Not "we prefer not to say." Not a polite dodge. A firm <span class="highlight-red">"I absolutely cannot tell you."</span></p>
+    </div>
+
+    <div class="evidence-card" data-step="7" style="flex:1">
+      <h3 style="color:#ffd700">🤔 The Implication</h3>
+      <p>The buyer doesn't just want privacy — they don't want people to <span class="highlight">know glitter is in the product at all</span>.</p>
+      <p style="margin-top:8px">"And you would never guess it." — What product contains secret glitter?</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner red" data-step="8">The internet lost its mind. And nobody found the answer. 🔍</div>
+</div>
+
+<!-- ═══ SLIDE 3: ORIGIN STORY ═══ -->
+<div class="slide slide-dark" data-slide="3">
+  <h2 data-step="1">⚔️ A Not-So-Fabulous Origin Story</h2>
+  <div class="slide-subtitle" data-step="2">Glitter was born from war. Literally.</div>
+
+  <div class="timeline" data-step="3">
+    <div class="timeline-item">
+      <div class="timeline-year">1940s</div>
+      <div class="timeline-line"></div>
+      <div class="timeline-text">Henry Ruschmann shreds scrap metal in his New Jersey barn. Accidentally invents <span style="color:#ffd700">modern glitter</span>.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">WW2</div>
+      <div class="timeline-line"></div>
+      <div class="timeline-text">Military adopts glitter-like particles for <span style="color:#ff4444">radar chaff</span> — clouds of reflective material to jam enemy radar.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1950s</div>
+      <div class="timeline-line"></div>
+      <div class="timeline-text">Glitter moves into <span style="color:#44aaff">industrial use</span>: auto paint, aviation coatings, printing, packaging.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1960s+</div>
+      <div class="timeline-line"></div>
+      <div class="timeline-text">Finally reaches <span style="color:#bb66ff">consumer products</span>: cosmetics, crafts, decorations. The "fun" cover story begins.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2018</div>
+      <div class="timeline-line"></div>
+      <div class="timeline-text"><span style="color:#ff4444">NYT exposé</span> reveals the industry's biggest buyer is classified. The conspiracy goes mainstream.</div>
+    </div>
+  </div>
+
+  <div data-step="4" style="text-align:center;margin-top:24px">
+    <svg viewBox="0 0 900 250" width="900" height="250">
+      <!-- WW2 plane dropping chaff -->
+      <text x="120" y="60" font-size="40">✈️</text>
+      <!-- Chaff cloud -->
+      <g class="svg-step" id="chaffCloud">
+        <rect x="180" y="80" width="3" height="12" fill="#ffd700" opacity="0.8" transform="rotate(25,181,86)"/>
+        <rect x="200" y="95" width="3" height="10" fill="#ffd700" opacity="0.6" transform="rotate(-15,201,100)"/>
+        <rect x="165" y="100" width="3" height="14" fill="#ffd700" opacity="0.7" transform="rotate(40,166,107)"/>
+        <rect x="210" y="75" width="3" height="11" fill="#ffd700" opacity="0.5" transform="rotate(-30,211,80)"/>
+        <rect x="190" y="110" width="3" height="9" fill="#ffd700" opacity="0.9" transform="rotate(10,191,114)"/>
+        <rect x="175" y="70" width="3" height="13" fill="#ffd700" opacity="0.6" transform="rotate(-20,176,76)"/>
+        <rect x="220" y="105" width="3" height="10" fill="#ffd700" opacity="0.7" transform="rotate(35,221,110)"/>
+        <rect x="155" y="90" width="3" height="11" fill="#ffd700" opacity="0.8" transform="rotate(-5,156,95)"/>
+        <text x="190" y="140" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive">Radar Chaff</text>
+      </g>
+
+      <!-- Radar station confused -->
+      <g class="svg-step" id="radarStation">
+        <rect x="350" y="140" width="60" height="50" rx="4" fill="#1a3a1a" stroke="#44ff44" stroke-width="1.5"/>
+        <!-- Radar dish -->
+        <path d="M370,140 Q380,110 390,140" fill="none" stroke="#44ff44" stroke-width="2"/>
+        <line x1="380" y1="120" x2="380" y2="140" stroke="#44ff44" stroke-width="2"/>
+        <!-- Radar screen with static -->
+        <circle cx="380" cy="165" r="15" fill="#0a2a0a" stroke="#44ff44" stroke-width="1"/>
+        <circle cx="375" cy="162" r="2" fill="#ff4444"/>
+        <circle cx="383" cy="168" r="2" fill="#ff4444"/>
+        <circle cx="378" cy="158" r="1.5" fill="#ff4444"/>
+        <circle cx="386" cy="163" r="1.5" fill="#ff4444"/>
+        <circle cx="372" cy="170" r="1.5" fill="#ff4444"/>
+        <text x="380" y="210" text-anchor="middle" fill="#ff4444" font-size="14" font-family="'Comic Sans MS',cursive">❓❓❓</text>
+        <text x="380" y="230" text-anchor="middle" fill="#ff8888" font-size="10" font-family="'Comic Sans MS',cursive">Radar jammed!</text>
+      </g>
+
+      <!-- Arrow showing evolution -->
+      <g class="svg-step" id="evolutionArrow">
+        <line x1="440" y1="165" x2="510" y2="165" stroke="#ffd70066" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="475" y="155" text-anchor="middle" fill="#ffd700" font-size="24">→</text>
+        <text x="475" y="185" text-anchor="middle" fill="#888" font-size="9" font-family="'Comic Sans MS',cursive">becomes</text>
+      </g>
+
+      <!-- Modern glitter jar -->
+      <g class="svg-step" id="modernGlitter">
+        <rect x="540" y="125" width="70" height="80" rx="6" fill="#1a1a3a" stroke="#ffd700" stroke-width="2"/>
+        <rect x="545" y="120" width="60" height="12" rx="3" fill="#333" stroke="#ffd700" stroke-width="1"/>
+        <!-- Glitter particles inside -->
+        <rect x="555" y="145" width="4" height="4" fill="#ff4444" transform="rotate(30,557,147)"/>
+        <rect x="570" y="155" width="4" height="4" fill="#ffd700" transform="rotate(-20,572,157)"/>
+        <rect x="560" y="170" width="4" height="4" fill="#44aaff" transform="rotate(45,562,172)"/>
+        <rect x="580" y="140" width="4" height="4" fill="#44ff44" transform="rotate(-10,582,142)"/>
+        <rect x="565" y="185" width="4" height="4" fill="#bb66ff" transform="rotate(15,567,187)"/>
+        <rect x="590" y="165" width="4" height="4" fill="#ff4444" transform="rotate(-35,592,167)"/>
+        <rect x="550" y="160" width="4" height="4" fill="#ffd700" transform="rotate(50,552,162)"/>
+        <rect x="585" y="180" width="4" height="4" fill="#44aaff" transform="rotate(20,587,182)"/>
+        <text x="575" y="225" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive">"Craft Glitter"</text>
+        <text x="575" y="240" text-anchor="middle" fill="#ff8888" font-size="9" font-family="'Comic Sans MS',cursive">(sure it is 🙄)</text>
+      </g>
+
+      <!-- Connection to classified -->
+      <g class="svg-step" id="classifiedLink">
+        <rect x="680" y="130" width="180" height="90" rx="8" fill="rgba(255,68,68,0.1)" stroke="#ff4444" stroke-width="2" stroke-dasharray="8,4"/>
+        <text x="770" y="160" text-anchor="middle" fill="#ff4444" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">🔒 CLASSIFIED</text>
+        <text x="770" y="180" text-anchor="middle" fill="#ff8888" font-size="10" font-family="'Comic Sans MS',cursive">Biggest buyer:</text>
+        <text x="770" y="198" text-anchor="middle" fill="#ffd700" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">█████████</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="scary-box" data-step="7">
+    <div class="big">⚠️ FROM RADAR JAMMING TO YOUR BATHROOM ⚠️</div>
+    <div class="sub">The first commercial glitter was literal war technology.<br>And somehow, we all just... accepted it as a craft supply?</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 4: THE SUSPECTS ═══ -->
+<div class="slide slide-dark" data-slide="4">
+  <h2 data-step="1">🕵️ The Usual Suspects</h2>
+  <div class="slide-subtitle" data-step="2">Who is the mystery buyer? The internet has theories.</div>
+
+  <div class="suspect-grid">
+    <div class="suspect-card" data-step="3" style="border-color:#ff444444">
+      <div class="suspect-icon">🎖️</div>
+      <div class="suspect-info">
+        <h4 style="color:#ff4444">The Military</h4>
+        <p>Stealth coatings, radar chaff, camouflage paint. Glitter's literal origin story.</p>
+        <div class="likelihood" style="color:#ff4444">LIKELIHOOD: ████████░░ HIGH</div>
+      </div>
+    </div>
+
+    <div class="suspect-card" data-step="4" style="border-color:#44aaff44">
+      <div class="suspect-icon">🚢</div>
+      <div class="suspect-info">
+        <h4 style="color:#44aaff">Marine Paint Industry</h4>
+        <p>Boat hull coatings need UV/salt resistance. Glitter particles add reflectivity and durability. And they chip off into the ocean...</p>
+        <div class="likelihood" style="color:#44aaff">LIKELIHOOD: ████████░░ HIGH</div>
+      </div>
+    </div>
+
+    <div class="suspect-card" data-step="5" style="border-color:#44ff4444">
+      <div class="suspect-icon">💵</div>
+      <div class="suspect-info">
+        <h4 style="color:#44ff44">Currency & Passports</h4>
+        <p>Anti-counterfeiting tech in banknotes uses metallic micro-flakes. Every dollar bill sparkles under UV. That's glitter.</p>
+        <div class="likelihood" style="color:#44ff44">LIKELIHOOD: ███████░░░ MEDIUM-HIGH</div>
+      </div>
+    </div>
+
+    <div class="suspect-card" data-step="6" style="border-color:#bb66ff44">
+      <div class="suspect-icon">🚗</div>
+      <div class="suspect-info">
+        <h4 style="color:#bb66ff">Automotive Paint</h4>
+        <p>That "metallic finish" on your car? Microscopic glitter flakes in the clear coat. Every car on the road is covered in glitter.</p>
+        <div class="likelihood" style="color:#bb66ff">LIKELIHOOD: ███████░░░ MEDIUM-HIGH</div>
+      </div>
+    </div>
+
+    <div class="suspect-card" data-step="7" style="border-color:#ffd70044">
+      <div class="suspect-icon">🪥</div>
+      <div class="suspect-info">
+        <h4 style="color:#ffd700">Toothpaste & Food</h4>
+        <p>That sparkle in your toothpaste? Those shimmery cake decorations? Edible glitter is a $400M industry. You're eating it.</p>
+        <div class="likelihood" style="color:#ffd700">LIKELIHOOD: ██████░░░░ MEDIUM</div>
+      </div>
+    </div>
+
+    <div class="suspect-card" data-step="8" style="border-color:#ff888844">
+      <div class="suspect-icon">🛰️</div>
+      <div class="suspect-info">
+        <h4 style="color:#ff8888">Aerospace & Satellites</h4>
+        <p>Thermal insulation, reflective coatings, radiation shielding. NASA's budget line item for "reflective micro-materials" is interesting.</p>
+        <div class="likelihood" style="color:#ff8888">LIKELIHOOD: █████░░░░░ SPECULATIVE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="conclusion-banner gold" data-step="9">Six suspects. Zero confessions. The case remains open. 🔓</div>
+</div>
+
+<!-- ═══ SLIDE 5: THE SCALE ═══ -->
+<div class="slide slide-dark" data-slide="5">
+  <h2 data-step="1">📊 The Scale of The Sparkle</h2>
+  <div class="slide-subtitle" data-step="2">You have no idea how much glitter surrounds you</div>
+
+  <div data-step="3" style="text-align:center">
+    <svg viewBox="0 0 900 380" width="900" height="380">
+      <!-- Pie chart -->
+      <g transform="translate(200,190)">
+        <circle cx="0" cy="0" r="130" fill="#0d0d2a" stroke="#ffffff11" stroke-width="1"/>
+
+        <!-- Segment: Industrial (40%) -->
+        <circle r="130" fill="none" stroke="#ff4444" stroke-width="50"
+          stroke-dasharray="326 490" stroke-dashoffset="0"
+          transform="rotate(-90)" class="svg-step" id="pieIndustrial"/>
+        <!-- Segment: Cosmetics (20%) -->
+        <circle r="130" fill="none" stroke="#bb66ff" stroke-width="50"
+          stroke-dasharray="163 653" stroke-dashoffset="-326"
+          transform="rotate(-90)" class="svg-step" id="pieCosmetics"/>
+        <!-- Segment: Crafts (15%) -->
+        <circle r="130" fill="none" stroke="#ffd700" stroke-width="50"
+          stroke-dasharray="122 694" stroke-dashoffset="-489"
+          transform="rotate(-90)" class="svg-step" id="pieCrafts"/>
+        <!-- Segment: ??? (25%) -->
+        <circle r="130" fill="none" stroke="#44aaff" stroke-width="50"
+          stroke-dasharray="204 612" stroke-dashoffset="-611"
+          transform="rotate(-90)" class="svg-step" id="pieMystery"/>
+
+        <!-- Center mystery -->
+        <circle cx="0" cy="0" r="80" fill="#0a0a2e"/>
+        <text x="0" y="-8" text-anchor="middle" fill="#ffd700" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold" class="svg-step" id="pieCenter">10,000+</text>
+        <text x="0" y="12" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive" class="svg-step" id="pieCenter2">TONNES / YEAR</text>
+      </g>
+
+      <!-- Legend -->
+      <g transform="translate(420,60)">
+        <g class="svg-step" id="legendIndustrial">
+          <rect x="0" y="0" width="16" height="16" rx="3" fill="#ff4444"/>
+          <text x="24" y="13" fill="#ff8888" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">Industrial Use — 40%</text>
+          <text x="24" y="30" fill="#888" font-size="10" font-family="'Comic Sans MS',cursive">Paint, coatings, packaging, road markings</text>
+        </g>
+        <g class="svg-step" id="legendCosmetics" transform="translate(0,55)">
+          <rect x="0" y="0" width="16" height="16" rx="3" fill="#bb66ff"/>
+          <text x="24" y="13" fill="#cc88ff" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">Cosmetics — 20%</text>
+          <text x="24" y="30" fill="#888" font-size="10" font-family="'Comic Sans MS',cursive">Nail polish, eye shadow, lip gloss, lotions</text>
+        </g>
+        <g class="svg-step" id="legendCrafts" transform="translate(0,110)">
+          <rect x="0" y="0" width="16" height="16" rx="3" fill="#ffd700"/>
+          <text x="24" y="13" fill="#ffd700" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">Crafts & Decoration — 15%</text>
+          <text x="24" y="30" fill="#888" font-size="10" font-family="'Comic Sans MS',cursive">Cards, ornaments, party supplies</text>
+        </g>
+        <g class="svg-step" id="legendMystery" transform="translate(0,165)">
+          <rect x="0" y="0" width="16" height="16" rx="3" fill="#44aaff" stroke="#ff4444" stroke-width="2" stroke-dasharray="3,2"/>
+          <text x="24" y="13" fill="#44aaff" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">??? — 25%</text>
+          <text x="24" y="30" fill="#ff8888" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">"They don't want you to know" 🤫</text>
+        </g>
+        <g class="svg-step" id="legendNote" transform="translate(0,230)">
+          <rect x="0" y="0" width="380" height="65" rx="8" fill="rgba(255,68,68,0.1)" stroke="#ff444466" stroke-width="1"/>
+          <text x="190" y="22" text-anchor="middle" fill="#ff4444" font-size="12" font-family="'Comic Sans MS',cursive" font-weight="bold">⚠️ A QUARTER OF ALL GLITTER</text>
+          <text x="190" y="42" text-anchor="middle" fill="#ff8888" font-size="11" font-family="'Comic Sans MS',cursive">goes to buyers who refuse to be</text>
+          <text x="190" y="56" text-anchor="middle" fill="#ff8888" font-size="11" font-family="'Comic Sans MS',cursive">identified. That's 2,500+ tonnes. 🤔</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="conclusion-banner red" data-step="6">25% of the world's glitter vanishes into the unknown. ✨</div>
+</div>
+
+<!-- ═══ SLIDE 6: BOAT PAINT THEORY ═══ -->
+<div class="slide slide-dark" data-slide="6">
+  <h2 data-step="1">🚢 The Boat Paint Theory</h2>
+  <div class="slide-subtitle" data-step="2">The most compelling (and darkest) theory of them all</div>
+
+  <div data-step="3" style="text-align:center">
+    <svg viewBox="0 0 900 300" width="900" height="300">
+      <!-- Ocean -->
+      <rect x="0" y="200" width="900" height="100" fill="#0a2a4a"/>
+      <path d="M0,200 Q50,190 100,200 Q150,210 200,200 Q250,190 300,200 Q350,210 400,200 Q450,190 500,200 Q550,210 600,200 Q650,190 700,200 Q750,210 800,200 Q850,190 900,200" fill="none" stroke="#44aaff33" stroke-width="2"/>
+
+      <!-- Boat -->
+      <g class="svg-step" id="boat">
+        <path d="M200,200 L250,160 L650,160 L700,200 Z" fill="#555" stroke="#888" stroke-width="2"/>
+        <rect x="300" y="100" width="300" height="60" rx="4" fill="#444" stroke="#666" stroke-width="1"/>
+        <rect x="320" y="110" width="40" height="30" rx="2" fill="#0a2a4a" stroke="#44aaff33" stroke-width="1"/>
+        <rect x="380" y="110" width="40" height="30" rx="2" fill="#0a2a4a" stroke="#44aaff33" stroke-width="1"/>
+        <rect x="440" y="110" width="40" height="30" rx="2" fill="#0a2a4a" stroke="#44aaff33" stroke-width="1"/>
+        <rect x="500" y="110" width="40" height="30" rx="2" fill="#0a2a4a" stroke="#44aaff33" stroke-width="1"/>
+        <!-- Mast -->
+        <line x1="450" y1="50" x2="450" y2="100" stroke="#888" stroke-width="3"/>
+        <!-- Paint layer on hull (sparkling) -->
+        <path d="M210,198 L255,162 L645,162 L690,198" fill="none" stroke="#ffd700" stroke-width="3" stroke-dasharray="4,3" opacity="0.7"/>
+        <text x="450" y="78" text-anchor="middle" fill="#888" font-size="10" font-family="'Comic Sans MS',cursive">Hull coated in "metallic paint"</text>
+      </g>
+
+      <!-- Paint chipping off -->
+      <g class="svg-step" id="paintChip">
+        <rect x="280" y="205" width="3" height="3" fill="#ffd700" transform="rotate(20,281,206)" opacity="0.9"/>
+        <rect x="350" y="215" width="2" height="2" fill="#ffd700" transform="rotate(-30,351,216)" opacity="0.7"/>
+        <rect x="420" y="208" width="3" height="3" fill="#ffd700" transform="rotate(45,421,209)" opacity="0.8"/>
+        <rect x="500" y="218" width="2" height="2" fill="#ffd700" transform="rotate(-15,501,219)" opacity="0.6"/>
+        <rect x="560" y="210" width="3" height="3" fill="#ffd700" transform="rotate(35,561,211)" opacity="0.9"/>
+        <rect x="330" y="230" width="2" height="2" fill="#ffd700" transform="rotate(-40,331,231)" opacity="0.5"/>
+        <rect x="470" y="240" width="3" height="3" fill="#ffd700" transform="rotate(10,471,241)" opacity="0.4"/>
+        <rect x="600" y="225" width="2" height="2" fill="#ffd700" transform="rotate(-25,601,226)" opacity="0.6"/>
+        <!-- Arrow showing chips going into ocean -->
+        <text x="650" y="245" fill="#ff4444" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">↓ Into the ocean ↓</text>
+      </g>
+
+      <!-- Fish eating glitter -->
+      <g class="svg-step" id="fishGlitter">
+        <text x="300" y="270" font-size="24">🐟</text>
+        <rect x="325" y="262" width="2" height="2" fill="#ffd700"/>
+        <text x="500" y="280" font-size="18">🐠</text>
+        <rect x="520" y="274" width="2" height="2" fill="#ffd700"/>
+        <text x="180" y="260" font-size="20">🐋</text>
+        <text x="720" y="270" font-size="16">🦐</text>
+        <rect x="738" y="264" width="2" height="2" fill="#ffd700"/>
+        <text x="450" y="295" text-anchor="middle" fill="#ff4444" font-size="12" font-family="'Comic Sans MS',cursive" font-weight="bold">Marine life ingests microplastic glitter 💀</text>
+      </g>
+    </svg>
+  </div>
+
+  <div style="display:flex;gap:16px;justify-content:center;margin-top:8px">
+    <div class="evidence-card red" data-step="5" style="max-width:340px;padding:12px 16px">
+      <h3 style="color:#ff4444;font-size:0.95em;margin-bottom:4px">🎨 The Paint</h3>
+      <p style="font-size:0.82em">Marine hull paints use <span class="highlight-red">metallic micro-flakes</span> for UV resistance, reflectivity, and durability.</p>
+      <p style="font-size:0.82em;margin-top:3px">Those flakes? <span class="highlight">Glitter.</span> By another name.</p>
+    </div>
+    <div class="evidence-card blue" data-step="6" style="max-width:340px;padding:12px 16px">
+      <h3 style="color:#44aaff;font-size:0.95em;margin-bottom:4px">🌊 The Pollution</h3>
+      <p style="font-size:0.82em">As paint wears off hulls, it doesn't vanish. It breaks into <span class="highlight-blue">microplastics</span> directly in the ocean.</p>
+      <p style="font-size:0.82em;margin-top:3px">Studies show glitter alters ocean chemistry and threatens <span class="highlight">marine biomineralization</span>.</p>
+    </div>
+    <div class="evidence-card" data-step="7" style="max-width:340px;padding:12px 16px">
+      <h3 style="color:#ffd700;font-size:0.95em;margin-bottom:4px">🤫 The Cover-Up</h3>
+      <p style="font-size:0.82em">If the public knew boat paint = glitter = microplastic ocean pollution...</p>
+      <p style="font-size:0.82em;margin-top:3px">The <span class="highlight">multi-billion dollar marine coatings industry</span> would face massive regulation. No wonder they're quiet.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner red" data-step="8">They're literally sparkling the ocean to death. 🌊</div>
+</div>
+
+<!-- ═══ SLIDE 7: THE MILITARY CONNECTION ═══ -->
+<div class="slide slide-dark" data-slide="7">
+  <h2 data-step="1">🎖️ The Military Never Stopped Using Glitter</h2>
+  <div class="slide-subtitle" data-step="2">From WW2 radar chaff to modern black budgets</div>
+
+  <div data-step="3" style="text-align:center">
+    <svg viewBox="0 0 900 320" width="900" height="320">
+      <!-- LEFT: WW2 -->
+      <text x="225" y="30" text-anchor="middle" fill="#ff8888" font-size="15" font-family="'Comic Sans MS',cursive" font-weight="bold">WW2: CHAFF</text>
+
+      <g>
+        <!-- Bomber -->
+        <text x="100" y="80" font-size="36">✈️</text>
+        <!-- Chaff strips falling -->
+        <g id="chaffStrips1">
+          <rect x="160" y="90" width="2" height="15" fill="#c0c0c0" opacity="0.8" transform="rotate(25,161,97)"/>
+          <rect x="180" y="100" width="2" height="12" fill="#c0c0c0" opacity="0.6" transform="rotate(-15,181,106)"/>
+          <rect x="145" y="105" width="2" height="14" fill="#c0c0c0" opacity="0.7" transform="rotate(40,146,112)"/>
+          <rect x="190" y="85" width="2" height="11" fill="#c0c0c0" opacity="0.5" transform="rotate(-30,191,90)"/>
+          <rect x="170" y="115" width="2" height="10" fill="#c0c0c0" opacity="0.9" transform="rotate(10,171,120)"/>
+          <rect x="200" y="95" width="2" height="13" fill="#c0c0c0" opacity="0.6" transform="rotate(-5,201,101)"/>
+          <rect x="155" y="125" width="2" height="11" fill="#c0c0c0" opacity="0.8" transform="rotate(35,156,130)"/>
+        </g>
+        <!-- Radar waves being scattered -->
+        <path d="M 350,200 Q 280,150 200,120" fill="none" stroke="#ff444466" stroke-width="2" stroke-dasharray="6,4"/>
+        <path d="M 350,200 Q 300,160 230,140" fill="none" stroke="#ff444466" stroke-width="2" stroke-dasharray="6,4"/>
+        <path d="M 350,200 Q 310,180 260,170" fill="none" stroke="#ff444466" stroke-width="2" stroke-dasharray="6,4"/>
+        <!-- Radar tower -->
+        <rect x="340" y="200" width="20" height="60" fill="#333"/>
+        <path d="M330,200 Q350,170 370,200" fill="none" stroke="#ff4444" stroke-width="3"/>
+        <text x="350" y="280" text-anchor="middle" fill="#ff8888" font-size="10" font-family="'Comic Sans MS',cursive">Enemy Radar</text>
+        <text x="350" y="295" text-anchor="middle" fill="#ff4444" font-size="10" font-family="'Comic Sans MS',cursive" font-weight="bold">JAMMED ✓</text>
+      </g>
+
+      <!-- Divider -->
+      <line x1="450" y1="20" x2="450" y2="310" stroke="#ffffff22" stroke-width="1" stroke-dasharray="6,4"/>
+      <text x="450" y="16" text-anchor="middle" fill="#ffffff55" font-size="11" font-family="'Comic Sans MS',cursive">→ 80 years later →</text>
+
+      <!-- RIGHT: Modern -->
+      <text x="675" y="30" text-anchor="middle" fill="#ffd700" font-size="15" font-family="'Comic Sans MS',cursive" font-weight="bold">TODAY: ???</text>
+
+      <g class="svg-step" id="modernMilitary">
+        <!-- Stealth fighter -->
+        <text x="580" y="100" font-size="36">🛩️</text>
+        <!-- Coating particles -->
+        <rect x="630" y="82" width="3" height="3" fill="#ffd700" opacity="0.6" transform="rotate(20,631,83)"/>
+        <rect x="645" y="78" width="3" height="3" fill="#ffd700" opacity="0.5" transform="rotate(-30,646,79)"/>
+        <rect x="625" y="92" width="3" height="3" fill="#ffd700" opacity="0.7" transform="rotate(45,626,93)"/>
+        <text x="675" y="120" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive">"Radar-absorbent coating"</text>
+        <text x="675" y="135" text-anchor="middle" fill="#ff8888" font-size="9" font-family="'Comic Sans MS',cursive">(contains classified micro-particles)</text>
+      </g>
+
+      <g class="svg-step" id="budgetLine">
+        <!-- Budget document -->
+        <rect x="570" y="160" width="210" height="100" rx="6" fill="#1a1a3a" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="675" y="180" text-anchor="middle" fill="#ffd700" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">U.S. DEFENSE BUDGET 2024</text>
+        <line x1="580" y1="188" x2="770" y2="188" stroke="#ffd70033" stroke-width="1"/>
+        <text x="590" y="205" fill="#aaa" font-size="9" font-family="'Comic Sans MS',cursive">Line Item 4,217:</text>
+        <text x="590" y="220" fill="#888" font-size="9" font-family="'Comic Sans MS',cursive">"Reflective micro-material</text>
+        <text x="590" y="235" fill="#888" font-size="9" font-family="'Comic Sans MS',cursive">procurement program"</text>
+        <text x="740" y="220" text-anchor="end" fill="#ff4444" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">$██M</text>
+        <text x="740" y="250" text-anchor="end" fill="#ff4444" font-size="9" font-family="'Comic Sans MS',cursive">REDACTED</text>
+      </g>
+    </svg>
+  </div>
+
+  <div style="display:flex;gap:16px;justify-content:center;margin-top:8px">
+    <div class="evidence-card red" data-step="5" style="max-width:420px;padding:12px 16px">
+      <h3 style="color:#ff4444;font-size:0.95em;margin-bottom:4px">🎯 Joan Curran's Legacy</h3>
+      <p style="font-size:0.82em">British physicist Joan Curran perfected radar chaff in 1942. Clouds of reflective strips that made aircraft <span class="highlight-red">invisible to radar</span>.</p>
+      <p style="font-size:0.82em;margin-top:3px">The technology was so effective, the Allies delayed deployment for <span class="highlight">a full year</span> — afraid Germany would copy it.</p>
+    </div>
+    <div class="evidence-card" data-step="6" style="max-width:420px;padding:12px 16px">
+      <h3 style="color:#ffd700;font-size:0.95em;margin-bottom:4px">💰 Follow The Money</h3>
+      <p style="font-size:0.82em">Modern stealth aircraft use classified coatings. The B-2 Spirit's radar-absorbent material is one of the most <span class="highlight">closely guarded secrets</span> in defense.</p>
+      <p style="font-size:0.82em;margin-top:3px">You really think a coating that scatters electromagnetic waves doesn't involve glitter-like tech? 🤔</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner gold" data-step="7">From craft aisle to classified. Some things never change. 🎖️</div>
+</div>
+
+<!-- ═══ SLIDE 8: HIDDEN IN PLAIN SIGHT ═══ -->
+<div class="slide slide-dark" data-slide="8">
+  <h2 data-step="1">👁️ Hidden In Plain Sight</h2>
+  <div class="slide-subtitle" data-step="2">Glitter is in everything. And you had no idea.</div>
+
+  <div class="evidence-grid">
+    <div class="evidence-card red" data-step="3" style="text-align:center">
+      <h3 style="color:#ff4444">💵 Your Money</h3>
+      <div style="font-size:3em;margin:8px 0">💴💶💷</div>
+      <p>Every modern banknote contains <span class="highlight-red">metallic security flakes</span>. Tilt a $100 bill — see that colour-shifting strip?</p>
+      <p style="margin-top:8px;color:#ff8888;font-size:0.85em">That's glitter. The Fed is the biggest craft store customer on Earth.</p>
+    </div>
+
+    <div class="evidence-card blue" data-step="4" style="text-align:center">
+      <h3 style="color:#44aaff">🛣️ Your Roads</h3>
+      <div style="font-size:3em;margin:8px 0">🚧</div>
+      <p>Road markings contain <span class="highlight-blue">glass beads and reflective particles</span> to glow when headlights hit them.</p>
+      <p style="margin-top:8px;color:#88aaff;font-size:0.85em">Next time you drive at night — you're following a glitter trail. ✨</p>
+    </div>
+
+    <div class="evidence-card green" data-step="5" style="text-align:center">
+      <h3 style="color:#44ff44">🪥 Your Toothpaste</h3>
+      <div style="font-size:3em;margin:8px 0">🦷</div>
+      <p>Many toothpastes contain <span class="highlight">"mica" particles</span> for visual appeal. Mica is... ground-up sparkly rock. It's natural glitter.</p>
+      <p style="margin-top:8px;color:#88ff88;font-size:0.85em">You brush your teeth with glitter. Twice a day. 😱</p>
+    </div>
+
+    <div class="evidence-card purple" data-step="6" style="text-align:center">
+      <h3 style="color:#bb66ff">📱 Your Phone</h3>
+      <div style="font-size:3em;margin:8px 0">📲</div>
+      <p>That <span class="highlight-purple">pearlescent shimmer</span> on your phone case? The metallic finish on the back of your iPhone?</p>
+      <p style="margin-top:8px;color:#cc88ff;font-size:0.85em">Premium materials = glitter with better marketing. 💎</p>
+    </div>
+
+    <div class="evidence-card" data-step="7" style="text-align:center">
+      <h3 style="color:#ffd700">🏠 Your Walls</h3>
+      <div style="font-size:3em;margin:8px 0">🎨</div>
+      <p>"Eggshell finish." "Satin finish." "Semi-gloss." What creates the sheen? <span class="highlight">Microscopic reflective particles</span>.</p>
+      <p style="margin-top:8px;color:#ffdd88;font-size:0.85em">You live inside a glitter jar. 🏠✨</p>
+    </div>
+
+    <div class="evidence-card red" data-step="8" style="text-align:center">
+      <h3 style="color:#ff4444">🛂 Your Passport</h3>
+      <div style="font-size:3em;margin:8px 0">🛂</div>
+      <p>Holograms, iridescent overlays, colour-shifting inks. Your passport is <span class="highlight-red">the glitteriest thing you own</span>.</p>
+      <p style="margin-top:8px;color:#ff8888;font-size:0.85em">Every government in the world buys glitter. For "security." 🤔</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner gold" data-step="9">You don't buy glitter. Glitter buys you. ✨</div>
+</div>
+
+<!-- ═══ SLIDE 9: MY THEORIES ═══ -->
+<div class="slide slide-dark" data-slide="9">
+  <h2 data-step="1">🧠 Original Theories</h2>
+  <div class="slide-subtitle" data-step="2">What if it goes deeper than anyone thinks?</div>
+
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:1100px">
+    <div class="evidence-card red" data-step="3" style="flex:1;min-width:320px;max-width:520px">
+      <h3 style="color:#ff4444">🕵️ Theory #1: The Tracking Particle</h3>
+      <p>Glitter is <span class="highlight-red">forensically unique</span>. Each batch has slightly different size, shape, and colour. Forensic scientists already use glitter to solve crimes.</p>
+      <p style="margin-top:8px">What if the government puts specific glitter batches in currency, passports, and products? A <span class="highlight">passive tracking system</span> that sticks to everything and is impossible to fully remove.</p>
+      <p style="margin-top:8px;color:#ff8888;font-size:0.85em">Ever tried to clean up glitter? Exactly. That's the point. 🎯</p>
+    </div>
+
+    <div class="evidence-card purple" data-step="4" style="flex:1;min-width:320px;max-width:520px">
+      <h3 style="color:#bb66ff">🏭 Theory #2: Big Plastic's Golden Goose</h3>
+      <p>Glitter is the <span class="highlight-purple">most profitable form of plastic ever created</span>. Take a few cents of PET plastic, cut it into microscopic pieces, and sell it for <span class="highlight">$50/kg to consumers</span>.</p>
+      <p style="margin-top:8px">The plastic industry doesn't want you connecting "fun sparkly craft supply" with "petroleum-based microplastic pollutant."</p>
+      <p style="margin-top:8px;color:#cc88ff;font-size:0.85em">Same material. Different branding. 10,000% markup. 💰</p>
+    </div>
+
+    <div class="evidence-card green" data-step="5" style="flex:1;min-width:320px;max-width:520px">
+      <h3 style="color:#44ff44">🧬 Theory #3: The Biomineralization Weapon</h3>
+      <p>2024 Trinity College Dublin study: glitter <span class="highlight">alters ocean chemistry</span> by accelerating abnormal calcium carbonate formation.</p>
+      <p style="margin-top:8px">Corals, mollusks, and sea urchins depend on normal mineralization to build shells. Glitter disrupts this at the <span class="highlight-red">molecular level</span>.</p>
+      <p style="margin-top:8px;color:#88ff88;font-size:0.85em">We're not just polluting the ocean. We're reprogramming it. 🧪</p>
+    </div>
+
+    <div class="evidence-card blue" data-step="6" style="flex:1;min-width:320px;max-width:520px">
+      <h3 style="color:#44aaff">🌍 Theory #4: The Great Glitter Cover-Up</h3>
+      <p>In 2023, the EU <span class="highlight-blue">banned non-biodegradable glitter</span>. But only for consumer products. Industrial glitter? <span class="highlight">Still totally fine.</span></p>
+      <p style="margin-top:8px">The biggest polluters — marine paint, automotive coatings, construction — got a pass. The ban targets kindergarten craft projects, not the real problem.</p>
+      <p style="margin-top:8px;color:#88aaff;font-size:0.85em">Regulate the small fish. Protect the big ones. Classic. 🐟→🐋</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner purple" data-step="7">The rabbit hole sparkles all the way down. 🕳️✨</div>
+</div>
+
+<!-- ═══ SLIDE 10: THE MATH ═══ -->
+<div class="slide slide-dark" data-slide="10">
+  <h2 data-step="1">📐 The Math Doesn't Add Up</h2>
+  <div class="slide-subtitle" data-step="2">Let's run the numbers on glitter production vs. known uses</div>
+
+  <div data-step="3" style="text-align:center">
+    <svg viewBox="0 0 900 300" width="900" height="300">
+      <!-- Production bar -->
+      <text x="450" y="30" text-anchor="middle" fill="#ffd700" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">GLOBAL GLITTER PRODUCTION</text>
+
+      <!-- Full bar -->
+      <rect x="50" y="50" width="800" height="50" rx="6" fill="#ffd70022" stroke="#ffd700" stroke-width="2"/>
+      <text x="450" y="80" text-anchor="middle" fill="#ffd700" font-size="16" font-family="'Comic Sans MS',cursive" font-weight="bold">~10,000+ TONNES / YEAR</text>
+
+      <!-- Known uses breakdown -->
+      <text x="100" y="130" fill="#888" font-size="11" font-family="'Comic Sans MS',cursive">ACCOUNTED FOR:</text>
+
+      <!-- Cosmetics -->
+      <rect x="50" y="145" width="200" height="30" rx="4" fill="#bb66ff33" stroke="#bb66ff" stroke-width="1"/>
+      <text x="150" y="165" text-anchor="middle" fill="#bb66ff" font-size="10" font-family="'Comic Sans MS',cursive" font-weight="bold">Cosmetics: ~2,000t</text>
+
+      <!-- Crafts -->
+      <rect x="260" y="145" width="150" height="30" rx="4" fill="#ffd70033" stroke="#ffd700" stroke-width="1"/>
+      <text x="335" y="165" text-anchor="middle" fill="#ffd700" font-size="10" font-family="'Comic Sans MS',cursive" font-weight="bold">Crafts: ~1,500t</text>
+
+      <!-- Known Industrial -->
+      <rect x="420" y="145" width="180" height="30" rx="4" fill="#44ff4433" stroke="#44ff44" stroke-width="1"/>
+      <text x="510" y="165" text-anchor="middle" fill="#44ff44" font-size="10" font-family="'Comic Sans MS',cursive" font-weight="bold">Known Industrial: ~1,800t</text>
+
+      <!-- Total known -->
+      <rect x="50" y="190" width="550" height="8" rx="4" fill="#ffffff22"/>
+      <text x="330" y="215" text-anchor="middle" fill="#aaa" font-size="10" font-family="'Comic Sans MS',cursive">Total accounted: ~5,300 tonnes</text>
+
+      <!-- GAP -->
+      <g class="svg-step" id="gapReveal">
+        <rect x="610" y="145" width="240" height="30" rx="4" fill="#ff444433" stroke="#ff4444" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="730" y="165" text-anchor="middle" fill="#ff4444" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">UNACCOUNTED: ~4,700t ❓</text>
+
+        <rect x="610" y="190" width="240" height="8" rx="4" fill="#ff444444"/>
+
+        <!-- Big scary arrow -->
+        <line x1="730" y1="210" x2="730" y2="260" stroke="#ff4444" stroke-width="3"/>
+        <polygon points="720,260 740,260 730,275" fill="#ff4444"/>
+        <text x="730" y="295" text-anchor="middle" fill="#ff4444" font-size="16" font-family="'Comic Sans MS',cursive" font-weight="bold">WHERE DOES IT GO? 🤔</text>
+      </g>
+    </svg>
+  </div>
+
+  <div style="display:flex;gap:16px;justify-content:center;margin-top:0">
+    <div class="evidence-card red" data-step="5" style="max-width:400px;padding:12px 16px">
+      <h3 style="color:#ff4444;font-size:0.95em;margin-bottom:4px">📊 The Gap</h3>
+      <p style="font-size:0.82em">Nearly <span class="highlight-red">half of all glitter produced</span> cannot be traced to any publicly known industry or product.</p>
+      <p style="font-size:0.82em;margin-top:3px">4,700 tonnes per year. That's <span class="highlight">94 million bags</span> of craft glitter... going somewhere nobody will talk about.</p>
+    </div>
+    <div class="evidence-card" data-step="6" style="max-width:400px;padding:12px 16px">
+      <h3 style="color:#ffd700;font-size:0.95em;margin-bottom:4px">🏗️ The Infrastructure</h3>
+      <p style="font-size:0.82em">Glitterex employs <span class="highlight">hundreds of workers</span> across multiple facilities. Meadowbrook Inventions runs a second massive operation.</p>
+      <p style="font-size:0.82em;margin-top:3px">These factories run 24/7. The craft aisle at Walmart doesn't justify that output.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner red" data-step="7">Half the world's glitter is classified. Let that sink in. 📊</div>
+</div>
+
+<!-- ═══ SLIDE 11: THE IMPOSSIBILITY OF REMOVAL ═══ -->
+<div class="slide slide-dark" data-slide="11">
+  <h2 data-step="1">🧹 The Perfect Crime Material</h2>
+  <div class="slide-subtitle" data-step="2">Why glitter is suspiciously well-designed for surveillance</div>
+
+  <div data-step="3" style="text-align:center">
+    <svg viewBox="0 0 900 300" width="900" height="300">
+      <!-- Properties of glitter -->
+      <g transform="translate(450,150)">
+        <!-- Center -->
+        <circle cx="0" cy="0" r="40" fill="#ffd70022" stroke="#ffd700" stroke-width="2"/>
+        <text x="0" y="-5" text-anchor="middle" fill="#ffd700" font-size="14" font-family="'Comic Sans MS',cursive" font-weight="bold">GLITTER</text>
+        <text x="0" y="12" text-anchor="middle" fill="#ffd700" font-size="11" font-family="'Comic Sans MS',cursive">✨</text>
+
+        <!-- Property 1: Sticks to everything -->
+        <g class="svg-step" id="prop1">
+          <line x1="-42" y1="-30" x2="-120" y2="-90" stroke="#ff444466" stroke-width="2"/>
+          <rect x="-230" y="-120" width="120" height="55" rx="8" fill="#ff444422" stroke="#ff4444" stroke-width="1.5"/>
+          <text x="-170" y="-95" text-anchor="middle" fill="#ff4444" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">STICKS TO</text>
+          <text x="-170" y="-78" text-anchor="middle" fill="#ff8888" font-size="10" font-family="'Comic Sans MS',cursive">EVERYTHING</text>
+        </g>
+
+        <!-- Property 2: Impossible to fully remove -->
+        <g class="svg-step" id="prop2">
+          <line x1="42" y1="-30" x2="120" y2="-90" stroke="#44aaff66" stroke-width="2"/>
+          <rect x="110" y="-120" width="140" height="55" rx="8" fill="#44aaff22" stroke="#44aaff" stroke-width="1.5"/>
+          <text x="180" y="-95" text-anchor="middle" fill="#44aaff" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">IMPOSSIBLE TO</text>
+          <text x="180" y="-78" text-anchor="middle" fill="#88aaff" font-size="10" font-family="'Comic Sans MS',cursive">FULLY REMOVE</text>
+        </g>
+
+        <!-- Property 3: Unique per batch -->
+        <g class="svg-step" id="prop3">
+          <line x1="-42" y1="30" x2="-120" y2="90" stroke="#44ff4466" stroke-width="2"/>
+          <rect x="-230" y="65" width="120" height="55" rx="8" fill="#44ff4422" stroke="#44ff44" stroke-width="1.5"/>
+          <text x="-170" y="88" text-anchor="middle" fill="#44ff44" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">UNIQUE PER</text>
+          <text x="-170" y="105" text-anchor="middle" fill="#88ff88" font-size="10" font-family="'Comic Sans MS',cursive">BATCH/SOURCE</text>
+        </g>
+
+        <!-- Property 4: Survives decades -->
+        <g class="svg-step" id="prop4">
+          <line x1="42" y1="30" x2="120" y2="90" stroke="#bb66ff66" stroke-width="2"/>
+          <rect x="110" y="65" width="140" height="55" rx="8" fill="#bb66ff22" stroke="#bb66ff" stroke-width="1.5"/>
+          <text x="180" y="88" text-anchor="middle" fill="#bb66ff" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">SURVIVES FOR</text>
+          <text x="180" y="105" text-anchor="middle" fill="#cc88ff" font-size="10" font-family="'Comic Sans MS',cursive">DECADES</text>
+        </g>
+
+        <!-- Property 5: Transfers on contact -->
+        <g class="svg-step" id="prop5">
+          <line x1="0" y1="42" x2="0" y2="100" stroke="#ffd70066" stroke-width="2"/>
+          <rect x="-70" y="105" width="140" height="40" rx="8" fill="#ffd70022" stroke="#ffd700" stroke-width="1.5"/>
+          <text x="0" y="125" text-anchor="middle" fill="#ffd700" font-size="11" font-family="'Comic Sans MS',cursive" font-weight="bold">TRANSFERS ON</text>
+          <text x="0" y="140" text-anchor="middle" fill="#ffdd88" font-size="10" font-family="'Comic Sans MS',cursive">CONTACT</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div style="display:flex;gap:16px;justify-content:center;margin-top:8px">
+    <div class="evidence-card red" data-step="5" style="max-width:320px;padding:12px 16px">
+      <h3 style="color:#ff4444;font-size:0.95em;margin-bottom:4px">🔬 Forensic Gold</h3>
+      <p style="font-size:0.82em">Police <span class="highlight-red">already use glitter evidence</span> to solve crimes. A single particle can link a suspect to a scene.</p>
+      <p style="font-size:0.82em;margin-top:3px">It's been admitted as court evidence since the 1970s.</p>
+    </div>
+    <div class="evidence-card" data-step="6" style="max-width:320px;padding:12px 16px">
+      <h3 style="color:#ffd700;font-size:0.95em;margin-bottom:4px">🤔 Think About It</h3>
+      <p style="font-size:0.82em">What other material <span class="highlight">sticks to skin, transfers on contact, is forensically traceable, and lasts forever</span>?</p>
+      <p style="font-size:0.82em;margin-top:3px">Now ask yourself: why is this material in your money, your passport, and your car paint?</p>
+    </div>
+    <div class="evidence-card purple" data-step="7" style="max-width:320px;padding:12px 16px">
+      <h3 style="color:#bb66ff;font-size:0.95em;margin-bottom:4px">🕵️ Engineered, Not Accidental</h3>
+      <p style="font-size:0.82em">A material with these properties would cost <span class="highlight-purple">billions to develop</span> as a surveillance tool.</p>
+      <p style="font-size:0.82em;margin-top:3px">But glitter already exists. And it's everywhere. For free. Convenient, isn't it?</p>
+    </div>
+  </div>
+
+  <div class="conclusion-banner gold" data-step="8">The world's most effective tracking device costs $3 at a craft store. 🎯</div>
+</div>
+
+<!-- ═══ SLIDE 12: THE END ═══ -->
+<div class="slide slide-dark" data-slide="12">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:80vh">
+    <div data-step="1" style="text-align:center">
+      <div style="font-size:6em;margin-bottom:16px">✨</div>
+      <h1 style="font-size:4em;color:#ffd700;text-shadow:0 0 30px rgba(255,215,0,0.5)">THE END</h1>
+    </div>
+    <p data-step="2" style="font-size:1.4em;color:#ccc;margin-top:20px;text-align:center">Follow the glitter. Question everything. ✨🔍</p>
+
+    <div data-step="3" style="margin-top:40px;text-align:center">
+      <div style="font-size:0.9em;color:#888;letter-spacing:2px;margin-bottom:12px">REMEMBER</div>
+      <div style="font-size:1.3em;color:#ff4444;font-weight:bold;letter-spacing:3px">"They don't want anyone to know it's glitter."</div>
+      <div style="font-size:0.8em;color:#666;margin-top:8px">— Glitterex Factory Manager, 2018</div>
+    </div>
+
+    <div data-step="4" style="margin-top:40px;text-align:center">
+      <div class="stamp">🔴 STAY SPARKLY. STAY SUSPICIOUS. 🔴</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<div class="slide-counter" id="counter">1 / 12</div>
+<div class="nav-hint">→ to advance</div>
+
+<script>
+  // ── Glitter particle background ──
+  (function() {
+    const bg = document.getElementById('glitterBg');
+    const colors = ['#ffd700','#ff4444','#44aaff','#44ff44','#bb66ff','#ff8888','#ffaa00','#ffffff'];
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'glitter-particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = (2 + Math.random() * 4) + 'px';
+      p.style.height = p.style.width;
+      bg.appendChild(p);
+    }
+  })();
+
+  // ── Step-based presentation engine ──
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+  let currentStep = 0;
+  const total = slides.length;
+
+  function getMaxStep(slideEl) {
+    let max = 0;
+    slideEl.querySelectorAll('[data-step]').forEach(el => {
+      max = Math.max(max, parseInt(el.dataset.step));
+    });
+    return max;
+  }
+
+  function revealUpTo(slideEl, step) {
+    slideEl.querySelectorAll('[data-step]').forEach(el => {
+      const s = parseInt(el.dataset.step);
+      if (s <= step) el.classList.add('revealed');
+      else el.classList.remove('revealed');
+    });
+  }
+
+  // Custom step handlers for SVG animations
+  const stepHandlers = {
+    // Slide 1 (interview): step 4 = show journalist
+    '1-4': function() {
+      document.getElementById('journalist').classList.add('revealed');
+    },
+    '1-5': function() {
+      document.getElementById('questionBubble').classList.add('revealed');
+    },
+    '1-6': function() {
+      document.getElementById('answerBubble').classList.add('revealed');
+    },
+
+    // Slide 2 (origin): step 5 = chaff cloud, step 6 = radar + evolution + modern
+    '2-5': function() {
+      document.getElementById('chaffCloud').classList.add('revealed');
+      document.getElementById('radarStation').classList.add('revealed');
+    },
+    '2-6': function() {
+      document.getElementById('evolutionArrow').classList.add('revealed');
+      document.getElementById('modernGlitter').classList.add('revealed');
+      document.getElementById('classifiedLink').classList.add('revealed');
+    },
+
+    // Slide 4 (scale): step 4 = pie segments + legend
+    '4-4': function() {
+      ['pieIndustrial','legendIndustrial'].forEach(id =>
+        document.getElementById(id).classList.add('revealed'));
+    },
+    '4-5': function() {
+      ['pieCosmetics','legendCosmetics','pieCrafts','legendCrafts','pieCenter','pieCenter2'].forEach(id =>
+        document.getElementById(id).classList.add('revealed'));
+    },
+    '4-6': function() {
+      ['pieMystery','legendMystery','legendNote'].forEach(id =>
+        document.getElementById(id).classList.add('revealed'));
+    },
+
+    // Slide 5 (boat paint): step 4 = boat + paint chips + fish
+    '5-3': function() {
+      document.getElementById('boat').classList.add('revealed');
+    },
+    '5-4': function() {
+      document.getElementById('paintChip').classList.add('revealed');
+      document.getElementById('fishGlitter').classList.add('revealed');
+    },
+
+    // Slide 6 (military): step 4 = modern military + budget
+    '6-4': function() {
+      document.getElementById('modernMilitary').classList.add('revealed');
+      document.getElementById('budgetLine').classList.add('revealed');
+    },
+
+    // Slide 9 (math): step 4 = gap reveal
+    '9-4': function() {
+      document.getElementById('gapReveal').classList.add('revealed');
+    },
+
+    // Slide 10 (surveillance): step 4 = properties
+    '10-3': function() {
+      ['prop1','prop2'].forEach(id =>
+        document.getElementById(id).classList.add('revealed'));
+    },
+    '10-4': function() {
+      ['prop3','prop4','prop5'].forEach(id =>
+        document.getElementById(id).classList.add('revealed'));
+    },
+  };
+
+  function showSlide(n, revealAll) {
+    slides[currentSlide].classList.remove('active');
+    revealUpTo(slides[currentSlide], 0);
+    resetSvgSteps(slides[currentSlide]);
+
+    currentSlide = Math.max(0, Math.min(n, total - 1));
+    const slide = slides[currentSlide];
+    slide.classList.add('active');
+
+    if (revealAll) {
+      const max = getMaxStep(slide);
+      currentStep = max;
+      revealUpTo(slide, max);
+      for (let s = 1; s <= max; s++) {
+        const handler = stepHandlers[`${currentSlide}-${s}`];
+        if (handler) handler();
+      }
+    } else {
+      currentStep = 0;
+      revealUpTo(slide, 0);
+    }
+    updateCounter();
+  }
+
+  function resetSvgSteps(slideEl) {
+    slideEl.querySelectorAll('.svg-step').forEach(el => el.classList.remove('revealed'));
+  }
+
+  function advance() {
+    const slide = slides[currentSlide];
+    const maxStep = getMaxStep(slide);
+    if (currentStep < maxStep) {
+      currentStep++;
+      revealUpTo(slide, currentStep);
+      const handler = stepHandlers[`${currentSlide}-${currentStep}`];
+      if (handler) handler();
+    } else if (currentSlide < total - 1) {
+      showSlide(currentSlide + 1, false);
+    }
+    updateCounter();
+  }
+
+  function goBack() {
+    if (currentStep > 0) {
+      const slide = slides[currentSlide];
+
+      // Undo SVG step handlers
+      if (currentSlide === 1 && currentStep === 4)
+        document.getElementById('journalist').classList.remove('revealed');
+      if (currentSlide === 1 && currentStep === 5)
+        document.getElementById('questionBubble').classList.remove('revealed');
+      if (currentSlide === 1 && currentStep === 6)
+        document.getElementById('answerBubble').classList.remove('revealed');
+      if (currentSlide === 2 && currentStep === 5) {
+        document.getElementById('chaffCloud').classList.remove('revealed');
+        document.getElementById('radarStation').classList.remove('revealed');
+      }
+      if (currentSlide === 2 && currentStep === 6) {
+        ['evolutionArrow','modernGlitter','classifiedLink'].forEach(id =>
+          document.getElementById(id).classList.remove('revealed'));
+      }
+      if (currentSlide === 4 && currentStep === 4) {
+        ['pieIndustrial','legendIndustrial'].forEach(id =>
+          document.getElementById(id).classList.remove('revealed'));
+      }
+      if (currentSlide === 4 && currentStep === 5) {
+        ['pieCosmetics','legendCosmetics','pieCrafts','legendCrafts','pieCenter','pieCenter2'].forEach(id =>
+          document.getElementById(id).classList.remove('revealed'));
+      }
+      if (currentSlide === 4 && currentStep === 6) {
+        ['pieMystery','legendMystery','legendNote'].forEach(id =>
+          document.getElementById(id).classList.remove('revealed'));
+      }
+      if (currentSlide === 5 && currentStep === 3)
+        document.getElementById('boat').classList.remove('revealed');
+      if (currentSlide === 5 && currentStep === 4) {
+        document.getElementById('paintChip').classList.remove('revealed');
+        document.getElementById('fishGlitter').classList.remove('revealed');
+      }
+      if (currentSlide === 6 && currentStep === 4) {
+        document.getElementById('modernMilitary').classList.remove('revealed');
+        document.getElementById('budgetLine').classList.remove('revealed');
+      }
+      if (currentSlide === 9 && currentStep === 4)
+        document.getElementById('gapReveal').classList.remove('revealed');
+      if (currentSlide === 10 && currentStep === 3)
+        ['prop1','prop2'].forEach(id => document.getElementById(id).classList.remove('revealed'));
+      if (currentSlide === 10 && currentStep === 4)
+        ['prop3','prop4','prop5'].forEach(id => document.getElementById(id).classList.remove('revealed'));
+
+      currentStep--;
+      revealUpTo(slide, currentStep);
+      updateCounter();
+    } else {
+      showSlide(currentSlide - 1, true);
+    }
+  }
+
+  function updateCounter() {
+    const max = getMaxStep(slides[currentSlide]);
+    document.getElementById('counter').textContent =
+      `${currentSlide + 1}/${total}  step ${currentStep}/${max}`;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); advance(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    if (e.clientX > window.innerWidth / 2) advance();
+    else if (currentSlide > 0 || currentStep > 0) goBack();
+  });
+
+  document.body.focus();
+  updateCounter();
+</script>
+</body>
+</html>
